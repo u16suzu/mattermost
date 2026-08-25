@@ -208,4 +208,40 @@ describe('components/TextBox', () => {
         expect(gotError).toEqual(true);
         expect(container).toMatchSnapshot();
     });
+
+    test('should focus the preview area when entering preview mode with tabIndex={-1}', () => {
+        const emptyFunction = jest.fn();
+        const props = {
+            ...baseProps,
+            id: 'someid',
+            value: 'some test text',
+            onChange: emptyFunction,
+            onKeyPress: emptyFunction,
+            characterLimit: 400,
+            createMessage: 'placeholder text',
+            supportsCommands: false,
+
+            // matches how AdvancedTextEditor calls Textbox, so the preview toggle shortcut can
+            // close the preview again without pulling the preview area into the tab order
+            tabIndex: -1,
+            preview: false,
+        };
+
+        const {container, rerender} = renderWithContext(
+            <Textbox {...props}/>,
+        );
+
+        rerender(
+            <Textbox
+                {...props}
+                preview={true}
+            />,
+        );
+
+        const previewArea = container.querySelector('.textbox-preview-area');
+        expect(previewArea).not.toBeNull();
+
+        expect(previewArea).toHaveAttribute('tabindex', '-1');
+        expect(previewArea).toHaveFocus();
+    });
 });
