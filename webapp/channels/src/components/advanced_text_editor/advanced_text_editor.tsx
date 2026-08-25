@@ -934,6 +934,11 @@ const AdvancedTextEditor = ({
                             />
                         ) : (
                             <Textbox
+
+                                // -1 keeps the preview area out of the tab order while still letting
+                                // componentDidUpdate's focus() call succeed, so the preview toggle
+                                // shortcut (Cmd+Shift+P / Ctrl+Alt+P) can also close the preview again.
+                                tabIndex={-1}
                                 hasLabels={isInEditMode ? false : Boolean(priorityLabels || burnOnReadLabels)}
                                 suggestionList={location === Locations.RHS_COMMENT ? RhsSuggestionList : SuggestionList}
                                 onChange={handleChange}
